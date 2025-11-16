@@ -1,0 +1,142 @@
+{% extends 'layouts/app.html' %} {% block title %}Kuis{% endblock title %} {%
+block stylesheets %}{% endblock stylesheets %} {% block content %}
+<div class="py-4 my-5 px-3 px-lg-5">
+  <!-- Quiz Card -->
+  <div
+    class="d-flex flex-column flex-md-row justify-content-center align-items-start gap-4 mt-4"
+  >
+    <div class="col-lg-6">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+      <div
+        class="alert alert-{{ 'success' if category == 'success' else 'danger' }}"
+        role="alert"
+      >
+        {{ message }}
+      </div>
+      {% endfor %} {% endwith %}
+
+      <div class="card">
+        <div class="card-header bg-main text-white">
+          <h3 class="mb-0">QUIZ</h3>
+        </div>
+
+        <div class="text-center text-muted my-4">
+          <h5>Skor mu saat ini: {{ user.score }}</h5>
+        </div>
+
+        <div class="card-body px-lg-5 py-lg-3">
+          <form method="POST" action="/quiz">
+            <p class="fw-semibold mb-3">{{ questions.question }}</p>
+
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="answer"
+                id="optionA"
+                value="A"
+                required
+              />
+              <label class="form-check-label" for="optionA"
+                >{{ questions.option_a }}</label
+              >
+            </div>
+
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="answer"
+                id="optionB"
+                value="B"
+                required
+              />
+              <label class="form-check-label" for="optionB"
+                >{{ questions.option_b }}</label
+              >
+            </div>
+
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="answer"
+                id="optionC"
+                value="C"
+                required
+              />
+              <label class="form-check-label" for="optionC"
+                >{{ questions.option_c }}</label
+              >
+            </div>
+
+            <div class="form-check mb-3">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="answer"
+                id="optionD"
+                value="D"
+                required
+              />
+              <label class="form-check-label" for="optionD"
+                >{{ questions.option_d }}</label
+              >
+            </div>
+
+            <input
+              type="hidden"
+              name="question_id"
+              value="{{ questions.id }}"
+            />
+
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div
+    class="d-flex flex-column flex-md-row justify-content-center align-items-start gap-4 mt-5"
+  >
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white py-lg-3">
+          <h3 class="text-center mb-0">
+            <i class="bi bi-trophy-fill text-warning"></i> Papan Peringkat
+          </h3>
+        </div>
+
+        <div class="table-responsive">
+          <table
+            class="table table-bordered table-hover table-striped text-center mb-0"
+          >
+            <thead class="table-primary">
+              <tr>
+                <th>Rank</th>
+                <th>Username</th>
+                <th>Skor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for player in leaderboard %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ player.username }}</td>
+                <td>
+                  <i class="bi bi-star-fill text-warning"></i> {{ player.score
+                  }}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %} {% block javascripts %}{% endblock javascripts %}
